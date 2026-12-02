@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalkulator SCM Lab</title>
+<style>body{font:16px system-ui;background:#f2f5f8;padding:24px;margin:auto;max-width:420px}main{background:white;border-radius:12px;padding:24px}label{display:block;margin-top:12px}input,select,button{font:inherit;padding:10px;box-sizing:border-box;width:100%;margin-top:6px}button{cursor:pointer}output{display:block;min-height:24px;font-weight:bold;margin-top:16px;overflow-wrap:anywhere}</style></head>
+<body><main><h1>Kalkulator SCM Lab</h1><p>Simulasi pengujian perangkat lunak.</p>
+<label>Angka pertama<input id="a" type="number" step="any"></label>
+<label>Operator<select id="op"><option>+</option><option>-</option><option>*</option><option>/</option></select></label>
+<label>Angka kedua<input id="b" type="number" step="any"></label>
+<button id="run">Hitung</button><button id="reset">Reset</button><output id="result" aria-live="polite"></output></main>
+<script src="arithmetic.js"></script><script src="state.js"></script><script>
+const aEl=document.getElementById('a'), bEl=document.getElementById('b'), resultEl=document.getElementById('result');
+document.getElementById('run').onclick=()=>{if(!validateInputs(aEl.value,bEl.value)){resultEl.textContent='Input tidak valid';return;}try{resultEl.textContent=String(calculate(aEl.value,bEl.value,document.getElementById('op').value));}catch(e){resultEl.textContent=e.message;}};
+document.getElementById('reset').onclick=()=>{const s=resetState({a:aEl.value,b:bEl.value,result:resultEl.textContent});aEl.value=s.a;bEl.value=s.b;resultEl.textContent=s.result;};
+</script></body></html>
